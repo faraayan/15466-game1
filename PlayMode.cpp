@@ -92,28 +92,28 @@ void PlayMode::update(float elapsed) {
 	if (up.pressed) player_at.y += goldfish_speed * elapsed;
 
 	if (player_at.x < 0) {
-		player_at.x += PPU466::ScreenWidth;
-	} else if (player_at.x >= PPU466::ScreenWidth) {
-		player_at.x -= PPU466::ScreenWidth;
+		player_at.x += float(PPU466::ScreenWidth);
+	} else if (player_at.x >= float(PPU466::ScreenWidth)) {
+		player_at.x -= float(PPU466::ScreenWidth);
 	}
 	if (player_at.y < 0) {
-		player_at.y += PPU466::ScreenHeight;
-	} else if (player_at.y >= PPU466::ScreenHeight) {
-		player_at.y -= PPU466::ScreenHeight;
+		player_at.y += float(PPU466::ScreenHeight);
+	} else if (player_at.y >= float(PPU466::ScreenHeight)) {
+		player_at.y -= float(PPU466::ScreenHeight);
 	}
 
 	float seaweed_speed = 30.0f;
 	for (auto &pos : seaweed_positions) {
 		pos.x += seaweed_speed * elapsed;
 		if (pos.x < 0) {
-			pos.x += PPU466::ScreenWidth;
-		} else if (pos.x >= PPU466::ScreenWidth) {
-			pos.x -= PPU466::ScreenWidth;
+			pos.x += float(PPU466::ScreenWidth);
+		} else if (pos.x >= float(PPU466::ScreenWidth)) {
+			pos.x -= float(PPU466::ScreenWidth);
 		}
 		if (pos.y < 0) {
-			pos.y += PPU466::ScreenHeight;
-		} else if (pos.y >= PPU466::ScreenHeight) {
-			pos.y -= PPU466::ScreenHeight;
+			pos.y += float(PPU466::ScreenHeight);
+		} else if (pos.y >= float(PPU466::ScreenHeight)) {
+			pos.y -= float(PPU466::ScreenHeight);
 		}
 	}
 
@@ -142,9 +142,9 @@ void PlayMode::update(float elapsed) {
 														   "serene waters [goldfish is full! 💗]";
 												   } else {
 													   title = "serene waters [";
-													   for (int i = 0; i < points; i++)
+													   for (unsigned int i = 0; i < points; i++)
 														   title += "★";
-													   for (int i = points; i < 10; i++)
+													   for (unsigned int i = points; i < 10u; i++)
 														   title += "☆";
 													   title += "]";
 												   }
